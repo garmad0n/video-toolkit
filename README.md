@@ -1,5 +1,8 @@
 # Video Toolkit
 
+[![AI pair programmer: DeepSeek](https://img.shields.io/badge/AI_pair_programming-DeepSeek-4D6BFE?style=flat-square)](CONTRIBUTORS.md)
+[![Contributors](https://img.shields.io/badge/contributors-garmad0n%20%2B%20DeepSeek%20AI-4D6BFE?style=flat-square)](CONTRIBUTORS.md)
+
 Расширение для Chromium-браузеров (Chrome, Helium, Edge, Brave), которое добавляет на YouTube кнопку **«Скачать»**: выбор качества видео или звука (MP3/M4A), прогресс и автоматическое открытие Проводника с готовым файлом.
 
 Исходники лежат в репозитории, а готовые сборки и обновления публикуются в разделе **[Releases](../../releases/latest)**.
@@ -48,3 +51,12 @@ gh release create v1.3.0 dist/VideoToolkit-update-1.3.0.zip dist/VideoToolkit-po
 ## Лицензия
 
 Код — по MIT (см. `LICENSE`). Сторонние компоненты (`yt-dlp`, Deno, FFmpeg) распространяются под своими лицензиями — см. `packaging/THIRD-PARTY-NOTICES.txt`.
+
+## Авторы
+
+| Участник | Роль |
+|---|---|
+| **garmad0n** | Автор идеи, владелец проекта: постановка задач, тестирование, эксплуатация, публикация релизов |
+| 🤖 **DeepSeek (AI assistant)** | AI-соавтор: архитектура, код расширения и native host, PowerShell-утилиты, сборка релизов, документация |
+
+Подробнее — [`CONTRIBUTORS.md`](CONTRIBUTORS.md).
