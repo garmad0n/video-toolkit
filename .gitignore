@@ -1,0 +1,26 @@
+# local binaries and build artifacts
+bin/
+dist/
+build/
+*.exe
+*.zip
+
+# runtime / private data
+extension-keys/
+logs/
+**/logs/
+**/host/watcher.log
+**/host/reveal-request.txt
+**/host/reveal-result.txt
+**/host/reveal-request.txt.tmp
+**/host/com.videotoolkit.host.json
+**/host/*.log
+downloads/
+bin/tmp/
+*.log
+*.tmp
+
+# local tools/config
+.gh-config/
+bin/tmp/gh-config/
+update-backup-*/

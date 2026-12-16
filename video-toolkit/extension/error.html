@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Video Toolkit — ошибка</title>
+  <link rel="stylesheet" href="error.css">
+</head>
+<body>
+  <header class="head">
+    <div class="badge">!</div>
+    <div>
+      <h1>Не получилось скачать</h1>
+      <p id="subtitle">Ниже — готовый текст для агента.</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="block">
+      <div class="block-head">
+        <span>Готовый промт для агента</span>
+        <span id="copyStatus" class="status"></span>
+      </div>
+      <textarea id="prompt" readonly spellcheck="false" autocomplete="off"></textarea>
+      <p class="hint">Нажмите «Скопировать промт», вставьте его в чат. В тексте есть ссылка, выбранные параметры, ошибка и путь к логу.</p>
+      <div class="buttons">
+        <button id="copyBtn" class="primary" type="button">Скопировать промт</button>
+        <button id="closeBtn" class="ghost" type="button">Закрыть</button>
+      </div>
+    </section>
+
+    <details class="details">
+      <summary>Подробности (JSON)</summary>
+      <pre id="details"></pre>
+    </details>
+  </main>
+
+  <script src="shared.js"></script>
+  <script src="error.js"></script>
+</body>
+</html>
