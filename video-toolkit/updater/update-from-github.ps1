@@ -14,7 +14,7 @@ function Get-ManifestVersion([string]$root) {
     try { return (Get-Content (Join-Path $root 'video-toolkit\extension\manifest.json') -Raw -Encoding UTF8 | ConvertFrom-Json).version } catch { return '?' }
 }
 function Parse-Ver([string]$v) {
-    $n = 0; $x = $v.Trim().TrimStart('v','V')
+    $n = $null; $x = $v.Trim().TrimStart('v','V')
     if ([version]::TryParse($x, [ref]$n)) { return $n }
     return [version]'0.0'
 }
