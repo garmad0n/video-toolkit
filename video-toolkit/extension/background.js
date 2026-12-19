@@ -109,11 +109,35 @@ function nativeCall(msg, timeoutMs) {
   });
 }
 
+function isYouTubeUrl(url) {
+  try {
+    const h = new URL(url).hostname.toLowerCase();
+    return h === 'youtu.be' || h === 'youtube.com' || h.endsWith('.youtube.com');
+  } catch (e) { return false; }
+}
+
+// Cookies залогиненного YouTube из профиля браузера (только домен youtube.com).
+// Нужны для возрастных видео: yt-dlp с ними проходит проверку «Sign in to confirm your age».
+async function getYouTubeCookies() {
+  try {
+    if (!chrome.cookies || !chrome.cookies.getAll) return [];
+    const list = await chrome.cookies.getAll({ domain: 'youtube.com' });
+    return (list || []).map(function (c) {
+      return { name: c.name, value: c.value, domain: c.domain, path: c.path || '/', secure: !!c.secure, expirationDate: c.expirationDate || 0 };
+    });
+  } catch (e) { return []; }
+}
+
 async function probe(url) {
   if (probeCache.has(url)) return probeCache.get(url);
   let m;
   try {
-    m = await nativeCall({ id: nextId++, cmd: 'probe', url: url }, 300000);
+    const req = { id: nextId++, cmd: 'probe', url: url };
+    if (isYouTubeUrl(url)) {
+      const cookies = await getYouTubeCookies();
+      if (cookies.length) req.cookies = cookies;
+    }
+    m = await nativeCall(req, 300000);
   } catch (e) {
     const err = new Error(e.message || String(e));
     err.payload = makePayload('probe', { url: url, message: err.message, optionsLabel: '—' });
@@ -140,7 +164,7 @@ function failDownload(message, logPath, logTail) {
   openErrorWindow(payload);
 }
 
-function startDownload(msg) {
+async function startDownload(msg) {
   if (state.status === 'downloading') {
     return { ok: false, busy: true, error: 'Уже идёт загрузка. Дождитесь её завершения.' };
   }
@@ -165,6 +189,8 @@ function startDownload(msg) {
   }
   activePort = port;
   let finished = false;
+  let cookies = [];
+  if (isYouTubeUrl(url)) { try { cookies = await getYouTubeCookies(); } catch (e) { cookies = []; } }
 
   port.onMessage.addListener(function (m) {
     if (!m || m.id !== id || finished) return;
@@ -205,7 +231,8 @@ function startDownload(msg) {
       mode: options.mode || 'video',
       maxRes: options.maxRes || options.res || 1080,
       codec: options.codec || (options.mode === 'video' ? VT.codecForRes(options.maxRes || options.res || 1080) : 'h264'),
-      bitrateK: options.bitrateK || 192
+      bitrateK: options.bitrateK || 192,
+      cookies: cookies
     });
   } catch (e) {
     finished = true;
@@ -233,7 +260,7 @@ chrome.runtime.onMessage.addListener(function (msg, sender, sendResponse) {
         }
         break;
       case 'vt:download':
-        sendResponse(startDownload(msg));
+        sendResponse(await startDownload(msg));
         break;
       case 'vt:show-error':
         openErrorWindow(msg.payload || state.error || makePayload('start', { message: 'Неизвестная ошибка' }));

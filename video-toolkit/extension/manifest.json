@@ -2,14 +2,15 @@
   "manifest_version": 3,
   "name": "Video Toolkit — скачать с YouTube",
   "short_name": "Video Toolkit",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "description": "Кнопка скачивания на YouTube: видео до 4K или звук (MP3/M4A). Качает локальный yt-dlp, по завершении открывает проводник.",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA1t3Q3GIE56albTv5+menAT9wDNHrfnGQbAgjXnldLKsfJwB008VeIgMiC4b0iV4x5Y9hmvIDZaIhK32yCyR0Dw6SP7zhvZU3JGCwm3Zg35VS86ljjMzzP9YKZVexQVOuyKE4gVgsXfAjqdgEqUbzou6GEXbNbyLt+kb11xqsEuNTHYn/LsRHS4n2jxSbowTD5UlFitv48SegWY/xeoQ53cDcEuyNaqnskKol+xoUxX0edkCTv2C+JBXxWgIDp1SRkw4S9S5uUgB9nxQHs0pTWpXgYZLsKDTzV0C2I1hsize7VpxwKfQ00U8eAEu5/Fc2JyGimADiKyfe47dSirAxnQIDAQAB",
-  "permissions": ["nativeMessaging", "storage", "clipboardWrite", "activeTab"],
+  "permissions": ["nativeMessaging", "storage", "clipboardWrite", "activeTab", "cookies"],
   "host_permissions": [
     "https://www.youtube.com/*",
     "https://music.youtube.com/*",
-    "https://m.youtube.com/*"
+    "https://m.youtube.com/*",
+    "https://*.youtube.com/*"
   ],
   "background": { "service_worker": "background.js" },
   "action": {

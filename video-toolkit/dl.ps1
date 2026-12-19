@@ -76,7 +76,8 @@ param(
     [switch]$Playlist,
     [switch]$Archive,
     [switch]$NoPreview,
-    [switch]$Force
+    [switch]$Force,
+    [string]$CookiesPath
 )
 
 $ErrorActionPreference = 'Stop'
@@ -141,6 +142,7 @@ foreach ($u in $Url) {
     if (-not $Playlist) { $baseArgs += '--no-playlist' }
     if ($Force) { $baseArgs += '--force-overwrites' }
     if ($Archive) { $baseArgs += @('--download-archive', (Join-Path $PSScriptRoot 'archive.txt')) }
+    if ($CookiesPath -and (Test-Path -LiteralPath $CookiesPath)) { $baseArgs += @('--cookies', $CookiesPath) }
     $baseArgs += @('-o', $template)
 
     # Сначала штатный набор клиентов YouTube. Если YouTube отвечает bot-check
