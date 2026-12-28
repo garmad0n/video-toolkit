@@ -4,86 +4,71 @@
   const VT = root.VT;
 
   const CSS = `
-  .vt-app { font-family: "Segoe UI", Roboto, Arial, sans-serif; font-size: 14px; line-height: 1.4; color: #f1f1f4; }
-  .vt-app *, .vt-app *::before, .vt-app *::after { box-sizing: border-box; }
-  .vt-app [hidden] { display: none !important; }
 
-  .vt-fab { position: fixed; right: 24px; bottom: 24px; z-index: 2147483646; display: inline-flex; align-items: center; gap: 8px;
-    padding: 11px 18px 11px 14px; border: none; border-radius: 999px; cursor: pointer; color: #fff;
-    font: 600 14px/1 "Segoe UI", Roboto, Arial, sans-serif; background: linear-gradient(135deg, #ff2d55 0%, #ff6a3d 100%);
-    box-shadow: 0 8px 24px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.12) inset; transition: transform .12s ease, box-shadow .12s ease; }
-  .vt-fab:hover { transform: translateY(-1px); box-shadow: 0 10px 28px rgba(0,0,0,.55); }
-  .vt-fab:active { transform: translateY(0); }
-  .vt-fab svg { width: 18px; height: 18px; flex: none; }
-  .vt-app--popup .vt-fab { display: none; }
-
-  .vt-panel { position: fixed; right: 24px; bottom: 84px; z-index: 2147483647; width: 344px; padding: 16px;
-    background: #1b1b21; border: 1px solid rgba(255,255,255,.1); border-radius: 16px; color: #f1f1f4;
-    box-shadow: 0 18px 50px rgba(0,0,0,.6); }
-  .vt-app--popup .vt-panel { position: static; width: 380px; padding: 16px; border: none; border-radius: 0; box-shadow: none; background: #1b1b21; }
-
-  .vt-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-  .vt-brand { display: flex; align-items: center; gap: 8px; font-weight: 650; font-size: 14px; letter-spacing: .1px; }
-  .vt-mark { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 7px;
-    background: linear-gradient(135deg, #ff2d55, #ff6a3d); color: #fff; font-size: 14px; font-weight: 800; }
-  .vt-close { background: transparent; border: none; color: #9a9aa5; font-size: 16px; line-height: 1; cursor: pointer; padding: 4px 6px; border-radius: 8px; }
-  .vt-close:hover { color: #fff; background: rgba(255,255,255,.08); }
-  .vt-app--popup .vt-close { display: none; }
-
-  .vt-vtitle { font-weight: 600; font-size: 13px; color: #f5f5f7; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 2px; }
-  .vt-vsub { color: #8f8f9b; font-size: 12px; margin-bottom: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-  .vt-seg { display: flex; gap: 4px; padding: 4px; background: #111116; border-radius: 11px; margin-bottom: 12px; }
-  .vt-segbtn { flex: 1; padding: 8px 5px; border: none; border-radius: 8px; background: transparent; color: #a5a5b1; font: 600 13px/1.1 "Segoe UI", Roboto, Arial, sans-serif; cursor: pointer; }
-  .vt-segbtn:hover { color: #fff; }
-  .vt-segbtn.active { background: #2c2c36; color: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.4); }
-
-  .vt-field { margin-bottom: 12px; }
-  .vt-field label, .vt-flabel { display: block; margin-bottom: 5px; color: #9c9ca8; font-size: 12px; font-weight: 500; }
-  .vt-select { width: 100%; padding: 9px 32px 9px 11px; border-radius: 10px; border: 1px solid rgba(255,255,255,.12); background: #111116; color: #f1f1f4;
-    font: 500 13px/1.2 "Segoe UI", Roboto, Arial, sans-serif; outline: none; cursor: pointer; appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%239a9aa5' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-    background-repeat: no-repeat; background-position: right 11px center; }
-  .vt-select:focus { border-color: rgba(255, 90, 70, .7); }
-
-  .vt-primary { padding: 10px 14px; border: none; border-radius: 10px; cursor: pointer; color: #fff; font: 650 13px/1.1 "Segoe UI", Roboto, Arial, sans-serif;
-    background: linear-gradient(135deg, #ff2d55 0%, #ff6a3d 100%); box-shadow: 0 4px 14px rgba(255, 60, 70, .28); transition: filter .12s ease; }
-  .vt-primary:hover { filter: brightness(1.08); }
-  .vt-primary:disabled { opacity: .55; cursor: default; filter: none; }
-  .vt-ghost { padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,.14); background: transparent; color: #d5d5df; cursor: pointer; font: 600 13px/1.1 "Segoe UI", Roboto, Arial, sans-serif; }
-  .vt-ghost:hover { background: rgba(255,255,255,.06); color: #fff; }
-  .vt-row { display: flex; }
-  .vt-download { width: 100%; padding: 11px 14px; font-size: 14px; }
-  .vt-hint { margin-top: 10px; color: #7f7f8d; font-size: 11.5px; line-height: 1.35; }
-  .vt-hint b { color: #a9a9b5; font-weight: 600; }
-  .vt-note { margin-top: 8px; color: #ffb27a; font-size: 12px; }
-
-  .vt-view-probe { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 18px 6px 14px; color: #a3a3b0; font-size: 13px; text-align: center; }
-  .vt-spinner { width: 26px; height: 26px; border-radius: 50%; border: 3px solid rgba(255,255,255,.14); border-top-color: #ff5545; animation: vt-spin .8s linear infinite; }
-  @keyframes vt-spin { to { transform: rotate(360deg); } }
-
-  .vt-view-noyt .vt-empty { padding: 14px 4px; color: #a3a3b0; font-size: 13px; text-align: center; line-height: 1.5; }
-
-  .vt-jobtitle { font-weight: 600; font-size: 13px; color: #f5f5f7; margin-bottom: 12px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  .vt-progress { height: 8px; border-radius: 999px; background: #111116; overflow: hidden; border: 1px solid rgba(255,255,255,.06); }
-  .vt-bar { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #ff2d55, #ff6a3d); transition: width .25s ease; }
-  .vt-jobtext { margin-top: 9px; font-size: 13px; color: #dcdce5; }
-
-  .vt-donehead { font-weight: 700; font-size: 15px; color: #5fe08a; margin-bottom: 10px; }
+  .vt-app { --mint:#82ebce; --muted:#aab8bc; --line:#333c40; color-scheme:dark;
+    font:14px/1.4 "Segoe UI",Roboto,Arial,sans-serif; color:#f5f8f8; }
+  .vt-app *, .vt-app *::before, .vt-app *::after { box-sizing:border-box; }
+  .vt-app [hidden] { display:none !important; }
+  .vt-app button, .vt-select { font:600 13px/1.25 "Segoe UI",Roboto,Arial,sans-serif; cursor:pointer; }
+  .vt-app button { display:inline-flex; align-items:center; justify-content:center; gap:7px;
+    background:transparent; color:var(--muted); border:0; border-radius:10px; padding:9px 12px; }
+  .vt-app button:hover { color:white; background:#ffffff0d; }
+  .vt-app button:disabled { opacity:.55; cursor:default; }
+  .vt-app :focus-visible { outline:2px solid var(--mint); outline-offset:2px; }
+  .vt-app svg { flex:none; }
+  .vt-panel { position:fixed; left:0; top:0; z-index:2147483647; width:356px; padding:16px 18px 12px;
+    background:#171b1e; border:1px solid #ffffff24; border-radius:20px; box-shadow:0 16px 44px #0008; }
+  .vt-app--content .vt-panel { max-width:calc(100vw - 24px); max-height:calc(100vh - 24px); overflow:auto; overscroll-behavior:contain; }
+  .vt-app--popup .vt-panel { position:static; width:380px; border:0; border-radius:0; box-shadow:none; }
+  .vt-top, .vt-updatebar { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .vt-top { margin-bottom:14px; }
+  .vt-brand { display:flex; align-items:center; gap:8px; font-size:14px; font-weight:650; }
+  .vt-brand svg { color:var(--mint); }
+  .vt-app .vt-close { width:30px; height:30px; padding:0; margin-right:-5px; border-radius:50%; }
+  .vt-app--popup .vt-close { display:none; }
+  .vt-vtitle, .vt-jobtitle { font-weight:600; font-size:16px; line-height:1.32; overflow-wrap:anywhere;
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .vt-vsub { margin:4px 0 16px; color:var(--muted); font-size:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .vt-seg { display:flex; gap:4px; padding:4px; background:#0d1012; border-radius:13px; margin-bottom:14px; }
+  .vt-segbtn { flex:1; }
+  .vt-app .vt-segbtn.active { color:var(--mint); background:#203b36; }
+  .vt-field { margin-bottom:14px; }
+  .vt-flabel { display:block; margin-bottom:6px; color:var(--muted); font-size:12px; font-weight:500; }
+  .vt-select { width:100%; height:42px; padding:0 32px 0 12px; border:1px solid #414a50; border-radius:11px;
+    background:#20262a; color:#f5f8f8; appearance:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8'%3E%3Cpath d='M2 1.5l5 5 5-5' fill='none' stroke='%23bfcdcd' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-position:right 14px center; }
+  .vt-select:hover { border-color:#758888; }
+  .vt-app .vt-primary { background:var(--mint); color:#082b24; font-weight:700; }
+  .vt-app .vt-primary:hover { background:#a1f5de; color:#082b24; }
+  .vt-app .vt-primary:active { background:#5ed8b7; }
+  .vt-app .vt-ghost { border:1px solid var(--line); color:#e4efea; }
+  .vt-app .vt-download { width:100%; height:44px; font-size:14px; border-radius:12px; }
+  .vt-hint { display:flex; align-items:center; gap:6px; margin-top:10px; color:var(--muted); font-size:12px; }
+  .vt-hint b { font-weight:500; color:#d5e0df; }
+  .vt-note { margin-top:8px; color:#ffbd88; font-size:12px; }
+  .vt-view-probe { display:flex; flex-direction:column; align-items:center; gap:10px; padding:18px 6px 14px; color:var(--muted); font-size:13px; text-align:center; }
+  .vt-spinner { width:26px; height:26px; border-radius:50%; border:3px solid var(--line); border-top-color:var(--mint); animation:vt-spin .8s linear infinite; }
+  @keyframes vt-spin { to { transform:rotate(360deg); } }
+  .vt-empty { padding:14px 4px; color:var(--muted); text-align:center; }
+  .vt-jobtitle { margin-bottom:14px; }
+  .vt-progress { height:7px; background:var(--line); overflow:hidden; border-radius:8px; }
+  .vt-bar { height:100%; width:0%; border-radius:8px; background:var(--mint); transition:width .25s ease; }
+  .vt-jobtext { margin-top:9px; color:var(--mint); font-variant-numeric:tabular-nums; }
+  .vt-donehead { font-weight: 700; font-size: 15px; color: var(--mint); margin-bottom: 10px; }
   .vt-filename { font-weight: 600; font-size: 13px; color: #f5f5f7; word-break: break-word; margin-bottom: 4px; }
-  .vt-filesize { color: #9c9ca8; font-size: 12px; margin-bottom: 14px; }
+  .vt-filesize { color: var(--muted); font-size: 12px; margin-bottom: 14px; }
   .vt-revealnote { color: #ffb27a; font-size: 12px; line-height: 1.4; margin-bottom: 10px; }
   .vt-donebtns, .vt-errbtns { display: flex; flex-wrap: wrap; gap: 8px; }
 
   .vt-errhead { font-weight: 700; font-size: 14px; color: #ff7b72; margin-bottom: 8px; }
   .vt-errmsg { color: #d5d5df; font-size: 12.5px; line-height: 1.45; margin-bottom: 14px; word-break: break-word; max-height: 140px; overflow: auto; }
 
-  .vt-updatebar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.07); color: #7f7f8d; font-size: 11.5px; }
-  .vt-updatetext { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .vt-updatebtn { flex: none; padding: 5px 9px; border-radius: 8px; border: 1px solid rgba(255,255,255,.14); background: transparent; color: #c9c9d4; cursor: pointer; font: 600 11.5px/1.1 "Segoe UI", Roboto, Arial, sans-serif; }
-  .vt-updatebtn:hover { background: rgba(255,255,255,.06); color: #fff; }
-  .vt-updatebtn:disabled { opacity: .55; cursor: default; }
-  .vt-updatebar[data-state="done"] .vt-updatetext { color: #5fe08a; }
+
+  .vt-updatebar { margin-top:14px; padding-top:10px; border-top:1px solid var(--line); font-size:12px; color:var(--muted); }
+  .vt-updatetext { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .vt-app .vt-updatebtn { flex:none; padding:6px 8px; margin-right:-6px; font-size:12px; color:var(--mint); }
+  .vt-updatebar[data-state="done"] .vt-updatetext { color: var(--mint); }
   .vt-updatebar[data-state="error"] .vt-updatetext { color: #ff9b8f; }
   `;
 
@@ -128,6 +113,10 @@
     return job.text || 'Обработка…';
   }
 
+  function icon(path, size = 18) {
+    return '<svg aria-hidden="true" width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="' + path + '"/></svg>';
+  }
+
   function mount(rootEl, options) {
     options = options || {};
     const mode = options.mode || 'content';
@@ -140,20 +129,17 @@
 
     rootEl.classList.add('vt-app', 'vt-app--' + mode);
     rootEl.innerHTML = [
-      '<button class="vt-fab" type="button" title="Скачать это видео">',
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M6.5 10.5L12 16l5.5-5.5"/><path d="M4 20h16"/></svg>',
-      '<span>Скачать</span></button>',
       '<div class="vt-panel" role="dialog" aria-label="Скачать видео">',
-      '  <div class="vt-top"><div class="vt-brand"><span class="vt-mark">↓</span><span>Скачать с YouTube</span></div><button class="vt-close" type="button" title="Закрыть">✕</button></div>',
-      '  <div class="vt-view vt-view-noyt"><div class="vt-empty">Откройте страницу видео на YouTube — кнопка работает на watch-страницах и Shorts.</div></div>',
+      '  <div class="vt-top"><div class="vt-brand">' + icon("M3 9v6m4-10v14m4-16v18m4-15v12m4-9v6m3-4v2", 22) + 'Video Toolkit</div><button class="vt-close" type="button" aria-label="Закрыть" title="Закрыть">' + icon("M6 6l12 12M6 18 18 6", 18) + '</button></div>',
+      '  <div class="vt-view vt-view-noyt"><div class="vt-empty">Откройте видео или Shorts на YouTube.</div></div>',
       '  <div class="vt-view vt-view-probe"><div class="vt-spinner"></div><div>Получаю доступные форматы…</div></div>',
       '  <div class="vt-view vt-view-form">',
       '    <div class="vt-vtitle"></div><div class="vt-vsub"></div>',
-      '    <div class="vt-seg"><button type="button" class="vt-segbtn vt-seg-video">Видео</button><button type="button" class="vt-segbtn vt-seg-audio">Звук</button></div>',
-      '    <div class="vt-field vt-field-res"><label class="vt-flabel">Качество видео</label><select class="vt-select vt-res"></select></div>',
-      '    <div class="vt-field vt-field-audio"><label class="vt-flabel">Формат звука</label><select class="vt-select vt-audio"></select></div>',
-      '    <div class="vt-row"><button type="button" class="vt-primary vt-download">Скачать</button></div>',
-      '    <div class="vt-hint">Файл сохранится в <b>downloads</b>, после завершения откроется проводник.</div>',
+      '    <div class="vt-seg"><button type="button" class="vt-segbtn vt-seg-video">' + icon("M5 5h14q2 0 2 2v10q0 2-2 2H5q-2 0-2-2V7q0-2 2-2ZM10 9l5 3-5 3Z", 18) + 'Видео</button><button type="button" class="vt-segbtn vt-seg-audio">' + icon("M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4", 18) + 'Звук</button></div>',
+      '    <div class="vt-field vt-field-res"><label class="vt-flabel" for="vt-res">Качество видео</label><select id="vt-res" class="vt-select vt-res"></select></div>',
+      '    <div class="vt-field vt-field-audio"><label class="vt-flabel" for="vt-audio">Формат звука</label><select id="vt-audio" class="vt-select vt-audio"></select></div>',
+      '    <div class="vt-row"><button type="button" class="vt-primary vt-download">' + icon("M12 3v12m-5-5 5 5 5-5M4 16v3q0 1 1 1h14q1 0 1-1v-3", 19) + 'Скачать</button></div>',
+      '    <div class="vt-hint">' + icon("M3 7q0-2 2-2h5l2 3h7q2 0 2 2v8q0 2-2 2H5q-2 0-2-2ZM3 10h18", 16) + '<span>После загрузки откроется папка <b>downloads</b></span></div>',
       '    <div class="vt-note" hidden></div>',
       '  </div>',
       '  <div class="vt-view vt-view-job">',
@@ -169,12 +155,12 @@
       '    <div class="vt-errhead">Не получилось</div><div class="vt-errmsg"></div>',
       '    <div class="vt-errbtns"><button type="button" class="vt-primary vt-showerr">Открыть окно с ошибкой</button><button type="button" class="vt-ghost vt-retry">Попробовать снова</button></div>',
       '  </div>',
-      '  <div class="vt-updatebar" data-state="idle" hidden><span class="vt-updatetext">yt-dlp</span><button type="button" class="vt-updatebtn">Обновить yt-dlp</button></div>',
+      '  <div class="vt-updatebar" data-state="idle" hidden><span class="vt-updatetext">yt-dlp</span><button type="button" class="vt-updatebtn" title="Проверить обновления yt-dlp">Обновить</button></div>',
       '</div>'
     ].join('');
 
     const $ = function (sel) { return rootEl.querySelector(sel); };
-    const fab = $('.vt-fab'), panel = $('.vt-panel'), closeBtn = $('.vt-close');
+    const panel = $('.vt-panel'), closeBtn = $('.vt-close');
     const views = {
       noyt: $('.vt-view-noyt'), probe: $('.vt-view-probe'), form: $('.vt-view-form'),
       job: $('.vt-view-job'), done: $('.vt-view-done'), error: $('.vt-view-error')
@@ -199,7 +185,7 @@
       if (u.status === 'done') { txt.textContent = u.text || 'yt-dlp обновлён'; txt.title = txt.textContent; btn.textContent = 'Проверить снова'; return; }
       if (u.status === 'error') { txt.textContent = u.text || 'Ошибка обновления yt-dlp'; txt.title = txt.textContent; btn.textContent = 'Повторить'; return; }
       txt.textContent = 'yt-dlp'; txt.title = '';
-      btn.textContent = 'Обновить yt-dlp';
+      btn.textContent = 'Обновить';
     }
 
     async function getUrl() {
@@ -263,6 +249,8 @@
 
       $('.vt-seg-video').classList.toggle('active', st.mode === 'video');
       $('.vt-seg-audio').classList.toggle('active', st.mode === 'audio');
+      $('.vt-seg-video').setAttribute('aria-pressed', String(st.mode === 'video'));
+      $('.vt-seg-audio').setAttribute('aria-pressed', String(st.mode === 'audio'));
       $('.vt-field-res').hidden = st.mode !== 'video';
       $('.vt-field-audio').hidden = st.mode !== 'audio';
 
@@ -287,7 +275,6 @@
     function render() {
       if (st.destroyed) return;
       const job = st.job || { status: 'idle' };
-      if (mode === 'content') fab.style.display = st.videoId ? '' : 'none';
       panel.style.display = (mode === 'popup' || st.panelOpen) ? '' : 'none';
       if (!st.videoId) { show('noyt'); return; }
 
@@ -354,14 +341,16 @@
       };
     }
 
-    fab.addEventListener('click', function () {
+    function openPanel() {
       st.panelOpen = true; render(); startPolling();
       if (st.probeState === 'idle' && st.videoId) beginProbe();
-    });
-    closeBtn.addEventListener('click', function () {
+    }
+    function closePanel() {
       if (mode === 'popup') { window.close(); return; }
+      if (!st.panelOpen) return;
       st.panelOpen = false; stopPolling(); render();
-    });
+    }
+    closeBtn.addEventListener('click', closePanel);
     $('.vt-seg-video').addEventListener('click', function () { if (st.mode !== 'video') { st.mode = 'video'; render(); } });
     $('.vt-seg-audio').addEventListener('click', function () { if (st.mode !== 'audio') { st.mode = 'audio'; render(); } });
     resSel.addEventListener('change', function () { st.selectedRes = Number(resSel.value); });
@@ -439,6 +428,8 @@
 
     return {
       refresh: refresh,
+      open: openPanel,
+      close: closePanel,
       destroy: function () { st.destroyed = true; stopPolling(); }
     };
   }

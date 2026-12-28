@@ -31,7 +31,7 @@ namespace VideoToolkit
 
     internal static class Program
     {
-        private const string HostVersion = "1.3.1";
+        private const string HostVersion = "1.4.0";
         private static readonly JavaScriptSerializer Json = new JavaScriptSerializer { MaxJsonLength = int.MaxValue };
         private static readonly object OutLock = new object();
         private static readonly object LogLock = new object();
